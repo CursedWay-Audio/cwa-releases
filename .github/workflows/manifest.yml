@@ -1,0 +1,89 @@
+name: Manifest
+
+# Builds the launcher's update manifest from the releases of this repository, signs it (ed25519) and
+# publishes manifest.json and manifest.json.sig on GitHub Pages:
+#   https://cursedway-audio.github.io/cwa-releases/manifest.json
+# The private key is the Actions secret MANIFEST_SIGNING_KEY; the public keys are in manifest.pub.
+# Needs: Settings > Pages > Source = GitHub Actions. See docs/manifest.md.
+
+on:
+  release:
+    types: [published, edited, deleted]
+  push:
+    branches: [main]
+    paths: [scripts/**, manifest.pub, min-launcher.txt, .github/workflows/manifest.yml]
+  # Safety net: assets uploaded after a release is published fire no event.
+  schedule:
+    - cron: "17 * * * *"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manifest
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install "cryptography==46.0.6"
+      - run: python -m unittest discover -s tests -v
+
+  publish:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Skipped until the owner has done the one-time setup (docs/manifest.md): no manifest.pub, no key.
+      - id: setup
+        run: |
+          if [ -s manifest.pub ]; then echo ready=true >> "$GITHUB_OUTPUT"; else echo "::notice::manifest.pub is missing: nothing published"; fi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          python-version: "3.13"
+      - run: pip install "cryptography==46.0.6"
+        if: steps.setup.outputs.ready == 'true'
+      - name: Build
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir site
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" > releases.json
+          python scripts/manifest.py build --releases releases.json --out site/manifest.json --min-launcher "$(cat min-launcher.txt)"
+
+      - name: Sign
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          MANIFEST_SIGNING_KEY: ${{ secrets.MANIFEST_SIGNING_KEY }}
+        run: python scripts/manifest.py sign --manifest site/manifest.json --out site/manifest.json.sig
+
+      # The launcher accepts the newest key in manifest.pub (and older ones during a rotation); a
+      # signature that does not verify against the first line must never be published.
+      - name: Verify
+        if: steps.setup.outputs.ready == 'true'
+        run: python scripts/manifest.py verify --manifest site/manifest.json --sig site/manifest.json.sig --public-key "$(head -n1 manifest.pub)"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.setup.outputs.ready == 'true'
+        with:
+          path: site
+      - id: deploy
+        if: steps.setup.outputs.ready == 'true'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
