@@ -1,0 +1,86 @@
+[
+ {
+  "tag_name": "comp-v0.3.9",
+  "name": "Title comp-v0.3.9",
+  "body": "n",
+  "draft": false,
+  "published_at": "2026-12-18T12:00:00Z",
+  "html_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/tag/comp-v0.3.9",
+  "assets": []
+ },
+ {
+  "tag_name": "comp-v0.3.10",
+  "name": "Title comp-v0.3.10",
+  "body": "n",
+  "draft": false,
+  "published_at": "2026-12-18T12:00:00Z",
+  "html_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/tag/comp-v0.3.10",
+  "assets": []
+ },
+ {
+  "tag_name": "comp-v0.3.2",
+  "name": "Title comp-v0.3.2",
+  "body": "n",
+  "draft": false,
+  "published_at": "2026-12-18T12:00:00Z",
+  "html_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/tag/comp-v0.3.2",
+  "assets": []
+ },
+ {
+  "tag_name": "comp-v0.4.0",
+  "name": "Title comp-v0.4.0",
+  "body": "n",
+  "draft": true,
+  "published_at": "2026-12-18T12:00:00Z",
+  "html_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/tag/comp-v0.4.0",
+  "assets": []
+ },
+ {
+  "tag_name": "nightly",
+  "name": "Title nightly",
+  "body": "n",
+  "draft": false,
+  "published_at": "2026-12-18T12:00:00Z",
+  "html_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/tag/nightly",
+  "assets": []
+ },
+ {
+  "tag_name": "eq-v0.3.7",
+  "name": "Title eq-v0.3.7",
+  "body": "n",
+  "draft": false,
+  "published_at": "2026-12-18T12:00:00Z",
+  "html_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/tag/eq-v0.3.7",
+  "assets": []
+ },
+ {
+  "tag_name": "eq-v0.4.0",
+  "name": "Title eq-v0.4.0",
+  "body": "n",
+  "draft": false,
+  "published_at": "2026-12-18T12:00:00Z",
+  "html_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/tag/eq-v0.4.0",
+  "assets": [
+   {
+    "name": "CWA-EQ-0.4.0-windows-x64-setup.exe",
+    "size": 10,
+    "browser_download_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/download/eq-v0.4.0/CWA-EQ-0.4.0-windows-x64-setup.exe",
+    "digest": "sha256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 10,
+    "browser_download_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/download/eq-v0.4.0/SHA256SUMS.txt"
+   }
+  ]
+ },
+ {
+  "tag_name": "eq-v0.3.1",
+  "name": "Title eq-v0.3.1",
+  "body": "n",
+  "draft": false,
+  "published_at": "2026-12-18T12:00:00Z",
+  "html_url": "https://github.com/CursedWay-Audio/cwa-releases/releases/tag/eq-v0.3.1",
+  "assets": []
+ }
+]
