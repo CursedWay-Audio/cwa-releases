@@ -136,7 +136,7 @@ def main(argv=None):
                 sys.exit("signature does not match")
     else:
         private, public = new_key()
-        with open(a.private_out, "x") as f:
+        with os.fdopen(os.open(a.private_out, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as f:
             f.write(private + "\n")
         print(public)
 

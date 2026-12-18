@@ -12,6 +12,9 @@ on:
   push:
     branches: [main]
     paths: [scripts/**, manifest.pub, min-launcher.txt, .github/workflows/manifest.yml]
+  # Safety net: assets uploaded after a release is published fire no event.
+  schedule:
+    - cron: "17 * * * *"
   pull_request:
   workflow_dispatch:
 
